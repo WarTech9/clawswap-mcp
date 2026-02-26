@@ -1,0 +1,67 @@
+{
+  "name": "@clawswap/mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for gasless cross-chain bridges between Solana and Base via ClawSwap",
+  "type": "module",
+  "main": "./build/index.js",
+  "bin": {
+    "clawswap-mcp": "./build/index.js"
+  },
+  "files": [
+    "build",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node build/index.js",
+    "dev": "tsx src/index.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "solana",
+    "base",
+    "cross-chain",
+    "bridge",
+    "swap",
+    "ai-agents",
+    "x402",
+    "usdc",
+    "gasless"
+  ],
+  "author": "ClawSwap",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WarTech9/clawswap-mcp.git"
+  },
+  "homepage": "https://clawswap.dev",
+  "bugs": {
+    "url": "https://github.com/WarTech9/clawswap-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@clawswap/sdk": "^0.2.0",
+    "@solana/kit": "^3.0.0",
+    "@solana/signers": "^6.0.1",
+    "@x402/core": "^2.3.0",
+    "@x402/svm": "^2.3.0",
+    "@x402/fetch": "^2.3.0",
+    "bs58": "^6.0.0",
+    "viem": "^2.0.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

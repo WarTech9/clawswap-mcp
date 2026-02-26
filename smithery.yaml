@@ -1,0 +1,30 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - solanaPrivateKey
+    properties:
+      solanaPrivateKey:
+        type: string
+        description: "Base58-encoded Solana private key (for Solana→Base bridges and x402 fee payment)"
+      solanaRpcUrl:
+        type: string
+        description: "Solana RPC endpoint URL (default: https://api.mainnet-beta.solana.com)"
+      basePrivateKey:
+        type: string
+        description: "Hex-encoded Base private key, 0x-prefixed (for Base→Solana bridges)"
+      baseRpcUrl:
+        type: string
+        description: "Base RPC endpoint URL (default: https://mainnet.base.org)"
+  commandFunction: |-
+    config => ({
+      command: 'npx',
+      args: ['-y', '@clawswap/mcp-server'],
+      env: {
+        SOLANA_PRIVATE_KEY: config.solanaPrivateKey,
+        SOLANA_RPC_URL: config.solanaRpcUrl || '',
+        BASE_PRIVATE_KEY: config.basePrivateKey || '',
+        BASE_RPC_URL: config.baseRpcUrl || ''
+      }
+    })
