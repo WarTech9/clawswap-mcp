@@ -1,8 +1,17 @@
 # @clawswap/mcp-server
 
-MCP server for gasless cross-chain bridges between Solana and Base via [ClawSwap](https://clawswap.dev).
+Send, swap, and bridge tokens cross-chain between Solana and Base — gasless, in one tool call. Built for AI agents using the [Model Context Protocol (MCP)](https://modelcontextprotocol.io).
 
-One tool call bridges tokens end-to-end: quote → payment → signing → submission → settlement.
+## What can it do?
+
+Ask your AI agent any of these:
+- "Send 10 USDC from Solana to Base"
+- "How much would it cost to bridge 100 USDC to Base?"
+- "Transfer my SOL to Base as ETH"
+- "Swap 50 USDT from Base to Solana"
+- "Move my stablecoins cross-chain"
+
+The server handles the entire flow: quote → payment → signing → submission → settlement.
 
 ## Quick Start
 

@@ -1,6 +1,6 @@
 {
   "name": "@clawswap/mcp-server",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MCP server for gasless cross-chain bridges between Solana and Base via ClawSwap",
   "type": "module",
   "main": "./build/index.js",
@@ -19,16 +19,24 @@
   },
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
     "solana",
     "base",
     "cross-chain",
     "bridge",
     "swap",
+    "transfer",
+    "send",
     "ai-agents",
     "x402",
     "usdc",
-    "gasless"
+    "gasless",
+    "defi",
+    "evm",
+    "crypto",
+    "stablecoin",
+    "claude"
   ],
   "author": "ClawSwap",
   "license": "MIT",

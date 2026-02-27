@@ -24,14 +24,16 @@ import { createQuoteHandler } from './tools/quote.js';
 import { createStatusHandler } from './tools/status.js';
 import { formatToolResult } from './errors.js';
 
-const SERVER_INSTRUCTIONS = `ClawSwap bridges tokens between Solana and Base. Use clawswap_bridge to execute a bridge — it handles the entire flow including payment, signing, and submission. Use clawswap_quote first if the user wants to preview costs before committing. Use clawswap_status to check on an in-progress bridge.
+const SERVER_INSTRUCTIONS = `ClawSwap enables cross-chain token transfers between Solana and Base. Use clawswap_bridge when a user wants to send, transfer, swap, move, or bridge tokens between these chains — it handles the entire flow including payment, signing, and submission. Use clawswap_quote first if the user wants to preview costs, fees, or estimated output before committing. Use clawswap_status to check on an in-progress transfer.
 
 The agent's wallets are pre-configured. No addresses need to be specified unless sending to a different recipient.
 
 Supported tokens — Solana: USDC, USDT, SOL. Base: ETH, USDC, USDT, WETH. More tokens may work; try them and the error will tell you.
 
 Solana → Base: $0.50 USDC fee (paid automatically via x402, gas sponsored by ClawSwap).
-Base → Solana: Free (agent pays ~$0.001 Base gas directly).`;
+Base → Solana: Free (agent pays ~$0.001 Base gas directly).
+
+Common user phrasings this tool handles: "send USDC to Base", "transfer SOL to Base", "bridge tokens", "swap USDC from Solana to Base", "move my tokens cross-chain", "convert SOL to ETH on Base", "how much to send USDC to Base".`;
 
 async function main() {
   // 1. Load config from environment
@@ -64,7 +66,7 @@ async function main() {
 
   server.tool(
     'clawswap_bridge',
-    'Bridge tokens between Solana and Base. Handles quoting, payment, signing, and submission automatically. Returns the final result when complete.',
+    'Send, transfer, swap, or bridge tokens cross-chain between Solana and Base. Handles quoting, payment, signing, and submission automatically. Use this to move USDC, USDT, SOL, ETH, or WETH between chains.',
     {
       amount: z.string().describe("Human-readable amount to bridge, e.g. '100', '0.5'. NOT base units."),
       token: z.string().describe("Token symbol on the source chain: USDC, USDT, SOL, ETH, WETH"),
@@ -79,7 +81,7 @@ async function main() {
 
   server.tool(
     'clawswap_quote',
-    'Preview a bridge quote without executing. Shows estimated output, fees, and time. Free, no payment required.',
+    'Get a price quote for a cross-chain transfer between Solana and Base. Shows estimated output amount, fees, and time. Free, no payment required. Use before bridging to preview costs.',
     {
       amount: z.string().describe("Human-readable amount, e.g. '100', '0.5'"),
       token: z.string().describe("Token symbol on the source chain"),
