@@ -1,5 +1,9 @@
 # @clawswap/mcp-server
 
+[![npm version](https://img.shields.io/npm/v/@clawswap/mcp-server)](https://www.npmjs.com/package/@clawswap/mcp-server)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![npm downloads](https://img.shields.io/npm/dw/@clawswap/mcp-server)](https://www.npmjs.com/package/@clawswap/mcp-server)
+
 Send, swap, and bridge tokens cross-chain between Solana and Base — gasless, in one tool call. Built for AI agents using the [Model Context Protocol (MCP)](https://modelcontextprotocol.io).
 
 ## What can it do?
@@ -13,7 +17,7 @@ Ask your AI agent any of these:
 
 The server handles the entire flow: quote → payment → signing → submission → settlement.
 
-## Quick Start
+## Installation
 
 ### Claude Desktop
 
@@ -40,12 +44,92 @@ Add to your `claude_desktop_config.json`:
 claude mcp add clawswap -- npx -y @clawswap/mcp-server
 ```
 
-Then set environment variables for the MCP server:
+Then set environment variables:
 
 ```bash
 export SOLANA_PRIVATE_KEY="your-base58-solana-private-key"
 export BASE_PRIVATE_KEY="0x-your-hex-base-private-key"
 ```
+
+### Cursor
+
+Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
+
+```json
+{
+  "mcpServers": {
+    "clawswap": {
+      "command": "npx",
+      "args": ["-y", "@clawswap/mcp-server"],
+      "env": {
+        "SOLANA_PRIVATE_KEY": "your-base58-solana-private-key",
+        "BASE_PRIVATE_KEY": "0x-your-hex-base-private-key"
+      }
+    }
+  }
+}
+```
+
+### Windsurf
+
+Add to `~/.codeium/windsurf/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "clawswap": {
+      "command": "npx",
+      "args": ["-y", "@clawswap/mcp-server"],
+      "env": {
+        "SOLANA_PRIVATE_KEY": "your-base58-solana-private-key",
+        "BASE_PRIVATE_KEY": "0x-your-hex-base-private-key"
+      }
+    }
+  }
+}
+```
+
+### OpenAI Codex
+
+```bash
+codex mcp add clawswap -- npx -y @clawswap/mcp-server
+```
+
+Or add to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.clawswap]
+command = "npx"
+args = ["-y", "@clawswap/mcp-server"]
+env = { SOLANA_PRIVATE_KEY = "your-base58-solana-private-key", BASE_PRIVATE_KEY = "0x-your-hex-base-private-key" }
+```
+
+### Antigravity
+
+Add to `~/.gemini/antigravity/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "clawswap": {
+      "command": "npx",
+      "args": ["-y", "@clawswap/mcp-server"],
+      "env": {
+        "SOLANA_PRIVATE_KEY": "your-base58-solana-private-key",
+        "BASE_PRIVATE_KEY": "0x-your-hex-base-private-key"
+      }
+    }
+  }
+}
+```
+
+### Smithery
+
+```bash
+npx -y @smithery/cli install @clawswap/mcp-server --client claude
+```
+
+Supports multiple clients: `claude`, `cursor`, `windsurf`, `cline`, `vscode`, and [more](https://smithery.ai).
 
 ## Tools
 
