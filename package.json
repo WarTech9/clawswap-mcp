@@ -1,11 +1,11 @@
 {
   "name": "@clawswap/mcp-server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for gasless cross-chain bridges between Solana and Base via ClawSwap",
   "type": "module",
   "main": "./build/index.js",
   "bin": {
-    "clawswap-mcp": "./build/index.js"
+    "mcp-server": "./build/index.js"
   },
   "files": [
     "build",
